@@ -1,0 +1,2 @@
+# Disable system call filter (OrbStack Linux VM missing CONFIG_SECCOMP)
+bootstrap.system_call_filter: false
