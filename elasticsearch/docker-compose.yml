@@ -1,10 +1,8 @@
-version: "2.2"
-
 services:
   setup:
     networks:
-      my_network:
-        ipv4_address: 192.10.5.79
+      my-network-v2:
+        ipv4_address: 192.10.6.80
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
@@ -32,19 +30,19 @@ services:
           "      - es01\n"\
           "      - localhost\n"\
           "    ip:\n"\
-          "      - 192.10.5.81\n"\
+          "      - 192.10.6.81\n"\
           "  - name: es02\n"\
           "    dns:\n"\
           "      - es02\n"\
           "      - localhost\n"\
           "    ip:\n"\
-          "      - 192.10.5.82\n"\
+          "      - 192.10.6.82\n"\
           "  - name: es03\n"\
           "    dns:\n"\
           "      - es03\n"\
           "      - localhost\n"\
           "    ip:\n"\
-          "      - 192.10.5.83\n"\
+          "      - 192.10.6.83\n"\
           > config/certs/instances.yml;
           bin/elasticsearch-certutil cert --silent --pem -out config/certs/certs.zip --in config/certs/instances.yml --ca-cert config/certs/ca/ca.crt --ca-key config/certs/ca/ca.key;
           unzip config/certs/certs.zip -d config/certs;
@@ -70,8 +68,8 @@ services:
       setup:
         condition: service_healthy
     networks:
-      my_network:
-        ipv4_address: 192.10.5.81
+      my-network-v2:
+        ipv4_address: 192.10.6.81
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
@@ -116,8 +114,8 @@ services:
     depends_on:
       - es01
     networks:
-      my_network:
-        ipv4_address: 192.10.5.82
+      my-network-v2:
+        ipv4_address: 192.10.6.82
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
@@ -160,8 +158,8 @@ services:
     depends_on:
       - es02
     networks:
-      my_network:
-        ipv4_address: 192.10.5.83
+      my-network-v2:
+        ipv4_address: 192.10.6.83
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
@@ -208,8 +206,8 @@ services:
       es03:
         condition: service_healthy
     networks:
-      my_network:
-        ipv4_address: 192.10.5.80
+      my-network-v2:
+        ipv4_address: 192.10.6.84
     image: docker.elastic.co/kibana/kibana:${STACK_VERSION}
     volumes:
       - certs:/usr/share/kibana/config/certs
@@ -234,7 +232,7 @@ services:
       retries: 120
 
 networks:
-  my_network:
+  my-network-v2:
     external: true
     
 volumes:
