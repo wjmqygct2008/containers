@@ -30,8 +30,6 @@ __pycache__/
 # 日志
 *.log
 
-# 计划文件 (本地，不提交)
-PLAN.md
 
 # WorkBuddy 工作目录
 .workbuddy/

@@ -8,7 +8,6 @@ services:
       my-network-v2:
         ipv4_address: 192.10.6.80
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
-    platform: linux/amd64
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
     user: "0"
@@ -76,7 +75,6 @@ services:
       my-network-v2:
         ipv4_address: 192.10.6.81
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
-    platform: linux/amd64
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
       - esdata01:/usr/share/elasticsearch/data
@@ -100,7 +98,6 @@ services:
       - xpack.security.transport.ssl.certificate=certs/es01/es01.crt
       - xpack.security.transport.ssl.certificate_authorities=certs/ca/ca.crt
       - xpack.security.transport.ssl.verification_mode=certificate
-      - bootstrap.system_call_filter=false
       - xpack.license.self_generated.type=${LICENSE}
     mem_limit: ${MEM_LIMIT}
     privileged: true
@@ -125,7 +122,6 @@ services:
       my-network-v2:
         ipv4_address: 192.10.6.82
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
-    platform: linux/amd64
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
       - esdata02:/usr/share/elasticsearch/data
@@ -146,7 +142,6 @@ services:
       - xpack.security.transport.ssl.certificate=certs/es02/es02.crt
       - xpack.security.transport.ssl.certificate_authorities=certs/ca/ca.crt
       - xpack.security.transport.ssl.verification_mode=certificate
-      - bootstrap.system_call_filter=false
       - xpack.license.self_generated.type=${LICENSE}
     mem_limit: ${MEM_LIMIT}
     privileged: true
@@ -171,7 +166,6 @@ services:
       my-network-v2:
         ipv4_address: 192.10.6.83
     image: docker.elastic.co/elasticsearch/elasticsearch:${STACK_VERSION}
-    platform: linux/amd64
     volumes:
       - certs:/usr/share/elasticsearch/config/certs
       - esdata03:/usr/share/elasticsearch/data
@@ -192,7 +186,6 @@ services:
       - xpack.security.transport.ssl.certificate=certs/es03/es03.crt
       - xpack.security.transport.ssl.certificate_authorities=certs/ca/ca.crt
       - xpack.security.transport.ssl.verification_mode=certificate
-      - bootstrap.system_call_filter=false
       - xpack.license.self_generated.type=${LICENSE}
     mem_limit: ${MEM_LIMIT}
     privileged: true
@@ -222,7 +215,6 @@ services:
       my-network-v2:
         ipv4_address: 192.10.6.84
     image: docker.elastic.co/kibana/kibana:${STACK_VERSION}
-    platform: linux/amd64
     volumes:
       - certs:/usr/share/kibana/config/certs
       - kibanadata:/usr/share/kibana/data
@@ -276,7 +268,6 @@ services:
 
   mysql80:
     image: mysql:8.0.36
-    platform: linux/amd64
     container_name: containers-mysql80
     networks:
       my-network-v2:
@@ -304,7 +295,6 @@ services:
 
   redis:
     image: redis:7.2.4
-    platform: linux/amd64
     container_name: containers-redis
     networks:
       my-network-v2:
